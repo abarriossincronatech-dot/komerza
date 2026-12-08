@@ -1,0 +1,21 @@
+# ADR-20261207-orchestrator-setup
+
+- **Fecha:** 2026-12-07
+- **Estado:** aceptada
+- **Contexto:** El repositorio estaba vac?o y se requer?a preparar la infraestructura multiagente de KOMERZA antes de desarrollar el producto.
+- **Decisi?n:**
+  - Crear `.opencode/agents/komerza-orchestrator.md` como agente principal (`mode: primary`).
+  - Configurar `opencode.jsonc` con `default_agent: "komerza-orchestrator"`.
+  - Crear `AGENTS.md` con reglas generales de trabajo, seguridad y documentaci?n.
+  - Crear 19 subagentes especializados en modo `subagent` con permisos conservadores.
+  - Crear estructura documental en `docs/` para arquitectura, decisiones, progreso, auditor?a y roadmap.
+- **Consecuencias:**
+  - Existe una base de coordinaci?n multiagente lista para inspeccionar y desarrollar KOMERZA.
+  - Los subagentes son definiciones iniciales: su uso real debe validarse en flujo.
+  - No se realizaron cambios de producto, base de datos ni integraciones.
+- **Evidencia / archivos:**
+  - `opencode.jsonc`
+  - `AGENTS.md`
+  - `.opencode/agents/komerza-orchestrator.md`
+  - `.opencode/agents/*.md`
+  - `docs/`

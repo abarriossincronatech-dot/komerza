@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# build
+.next/
+out/
+dist/
+build/
+coverage/
+
+# env / secrets (never commit real secrets)
+.env
+.env.*
+!.env.example
+
+# os/editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# supabase local
+.supabase/
+
+# test
+playwright-report/
+test-results/

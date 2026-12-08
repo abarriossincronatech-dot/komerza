@@ -1,0 +1,23 @@
+# ADR-20261207-etapa1-stack
+
+- **Fecha:** 2026-12-07
+- **Estado:** aceptada (provisional, Etapa 1)
+- **Contexto:** Se inicia Etapa 1 de KOMERZA. Se requiere base técnica segura, multi-tenant, mantenible y de bajo costo inicial.
+- **Decisión:**
+  - Monorepo con `pnpm workspaces`.
+  - `apps/app` (Next.js + TypeScript) como aplicación principal.
+  - Paquetes compartidos: `packages/db`, `packages/domain`, `packages/auth`, `packages/config`, `packages/ui`.
+  - Base de datos: PostgreSQL (Supabase) con SQL/migraciones versionadas y RLS.
+  - ORM/query layer: Drizzle ORM (SQL explícito, control para RLS y finanzas).
+  - Auth: Supabase Auth (JWT/claims, integración con RLS) + autorización de negocio en backend.
+  - Validación: Zod.
+  - Pruebas: Vitest (unit/integration), Playwright (E2E) cuando haya entorno.
+  - CI: GitHub Actions (lint, typecheck, test, build).
+- **Consecuencias:**
+  - Mayor control sobre SQL/RLS y cálculos financieros.
+  - Dependencia del ecosistema Supabase (mitigable con SQL estándar y capa de abstracción).
+  - Requiere disciplina en contexto de tenant y revisión de políticas RLS.
+- **Pendientes:**
+  - Confirmar versión exacta de dependencias al instalar (verificar compatibilidad).
+  - Definir estrategia de jobs (pg-boss/tabla jobs) en implementación.
+  - Probar delegación real de agentes en runtime OpenCode.

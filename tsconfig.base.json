@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "baseUrl": ".",
+    "paths": {
+      "@komerza/domain/*": ["packages/domain/src/*"],
+      "@komerza/config/*": ["packages/config/src/*"],
+      "@komerza/db/*": ["packages/db/src/*"],
+      "@komerza/auth/*": ["packages/auth/src/*"],
+      "@komerza/ui/*": ["packages/ui/src/*"]
+    }
+  }
+}
