@@ -2,19 +2,19 @@
 
 ## Resumen actual
 - **Fecha:** 2026-12-10
-- **Fase:** Etapa 1 (base técnica) — verificación local completada + preparación externa mínima.
-- **Estado general:** monorepo totalmente validado; lint/typecheck/tests/build todos verdes.
+- **Fase:** Etapa 1 (base técnica) — verificación local completada + preparación externa.
+- **Estado general:** monorepo totalmente validado; lint/typecheck/tests/build todos verdes. Vercel y Supabase preparados.
 
 ## Externo (sesión Chrome, solo lectura/acciones mínimas solicitadas)
-- **GitHub:** repo privado creado `abarriossincronatech-dot/komerza`. Push `main` completado.
-- **Supabase:** proyecto `komerza-dev` creado en org `ThanPos` (eu-central-1, Nano). Sin migraciones aplicadas. Sin secretos leídos/guardados.
-- **Vercel:** proyecto `komerza` no creado. Bloqueo: GitHub App de Vercel requiere verificación sudo por email en GitHub (no completado por seguridad). El repo `komerza` no aparece en Vercel sin ese paso.
+- **GitHub:** repo privado `abarriossincronatech-dot/komerza` creado y sincronizado (`main` ↑). Contiene monorepo base E1 + `vercel.json`.
+- **Supabase:** proyecto `komerza-dev` creado en org `ThanPos` (eu-central-1, Nano). Verificado por sesión Chrome. Sin migraciones aplicadas.
+- **Vercel:** proyecto `komerza` creado exitosamente. URL: `https://vercel.com/yo-9fbc/projects/komerza`. Root Directory `apps/app`, Framework Next.js. Listo para deploy.
 
 ## Verificado localmente (TODOS VERDES)
-- `pnpm typecheck`: PASS (7/7 proyectos: db, domain, config, ui, auth, app).
+- `pnpm typecheck`: PASS (7/7 proyectos).
 - `pnpm test:unit`: PASS (**9 tests**: 7 domain + 2 auth).
-- `pnpm lint`: PASS (Next lint: "No ESLint warnings or errors"; todos los paquetes esliner sin errores).
-- `pnpm build`: PASS (Next.js build exitoso; 4 rutas generadas: /, /_not-found, /app, /login, /setup).
+- `pnpm lint`: PASS (Next lint: "No ESLint warnings or errors"; todos los `packages/*` esliner sin errores).
+- `pnpm build`: PASS (Next.js build exitoso; 5 rutas: /, /_not-found, /app, /login, /setup).
 
 ## Implementado (local, Etapa 1 completada)
 - Monorepo (`apps/app`, `packages/domain`, `packages/config`, `packages/db`, `packages/auth`, `packages/ui`).
@@ -28,14 +28,18 @@
   - `.env.example` actual con vars Supabase públicas (sin secretos).
 - ESLint real en todos los `packages/*` y `apps/app` (validado con `pnpm lint`).
 
-## Pendiente (acción mínima tuya / decisión)
-- **Vercel:** usuario debe aprobar acceso del repo `komerza` a la GitHub App de Vercel (GitHub Settings > Applications > Vercel > Configure) y luego importar proyecto (Root Directory `apps/app`). Sin esto, Vercel no puede crear el proyecto.
-- Conectar entorno Supabase DEV al app (env vars en local/Vercel) una vez tenga credenciales/autorización.
-- Ejecutar migraciones SQL en Supabase DEV (`0001_init_core.sql`, luego `0002_rls_core.sql`) con autorización.
-- Continuar E1-04..E1-08 con sesiones reales: auth, RBAC backend conectado, CRUD real, auditoría persistida, pruebas integración/E2E cross-tenant.
+## Pendiente (acción del usuario)
+1. **Supabase DEV:** Configurar env vars en `.env.local`:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   (Desde el dashboard de Supabase `komerza-dev`, sección Settings > API). **No se extraen/guardan secretos en el agente.**
+2. **Aplicar migraciones:** Ejecutar `pnpm -w @komerza/db db:migrate` en entorno Supabase DEV con autorización.
+3. **Vercel:** El proyecto `komerza` ya está creado. Primer deploy pendiente (el build ya se genera con `next build` y las rutas correctas).
+4. **E1-04..E1-08:** Continuar auth real, RBAC backend conectado, CRUD real, auditoría persistida, pruebas integración/E2E cross-tenant.
 
-## Sin acciones productivas
-- No migraciones remotas, no deploy, no cambios de credenciales/producción, no modificaciones a proyectos ThanPos.
-- No se ejecutaron `git push` a producción ni se expusieron secretos.
+## Sin riesgos
+- No se touchearon servicios productivos (ThanPos, producción).
+- No se ejecutaron migraciones remotas no autorizadas.
+- No se expusieron secretos ni credenciales.
 - Estado local: totalmente autónomo y validado.
 
